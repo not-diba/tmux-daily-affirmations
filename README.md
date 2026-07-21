@@ -6,6 +6,7 @@ Tmux Daily Affirmation is a simple script that displays a daily affirmation mess
 
 - Fetches a new affirmation once per day (caching to reduce API calls).
 - Displays the affirmation in your tmux status bar.
+- Scrolls affirmations longer than the configured width, looping continuously.
 - Lightweight and easy to install via TPM (Tmux Plugin Manager).
 
 ## Installation
@@ -46,6 +47,21 @@ set -agF status-right ' #[fg=#cdd6f4]| #[fg=#cdd6f4,italics]#{@tmux_daily_affirm
 ```
 
 This will prepend a separator `|` in the specified color, followed by the affirmation in the same color and italics.
+
+### Scrolling
+
+Affirmations longer than the configured width scroll left-to-right and loop continuously. Set these `.tmux.conf` options before loading the plugin to customize it:
+
+```tmux
+set -g @daily_affirmations_scroll_width 30   # characters shown at once (default: 30)
+set -g @daily_affirmations_scroll_speed 1    # characters shifted per refresh (default: 1)
+```
+
+For a smooth scroll, also lower tmux's status refresh rate:
+
+```tmux
+set -g status-interval 1
+```
 
 ## Example
 
